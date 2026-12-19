@@ -1,39 +1,85 @@
 <!doctype html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#081a3a"><title>Moonlight Tarot | สุ่มไพ่ยิปซี</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kawaii Tarot – Shuffle & Choose</title>
 <style>
-:root{--navy:#071630;--blue:#173e78;--sky:#8ecbff;--ice:#d9efff;--gold:#d9b76e;--muted:#a9bfd8;--panel:rgba(13,35,72,.88)}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#f4f8ff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -10%,rgba(56,119,190,.38),transparent 48%),radial-gradient(circle at 12% 28%,rgba(76,143,207,.12) 0 1px,transparent 2px),linear-gradient(155deg,#061229,#0a1e42 55%,#07152f);background-size:auto,44px 44px,auto}
-.wrap{width:min(1120px,100%);margin:auto;padding:28px 18px 44px}header{text-align:center;margin:4px auto 24px}.moon{font-size:30px;color:var(--gold);letter-spacing:8px}h1{font-family:Georgia,serif;font-size:clamp(30px,5vw,48px);font-weight:500;letter-spacing:2px;margin:5px 0;color:#f1e3c3}.sub{color:var(--muted);font-size:14px;margin:0}
-.panel{background:var(--panel);border:1px solid rgba(142,203,255,.22);border-radius:22px;padding:22px;box-shadow:0 18px 55px #0004;backdrop-filter:blur(8px)}
-.controls{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:17px}label{color:var(--ice);font-size:14px}select,button{font:inherit}select{background:#102d5b;color:#fff;border:1px solid #4777a8;border-radius:12px;padding:11px 36px 11px 14px}
-button{cursor:pointer;border:0;border-radius:12px;padding:12px 18px;font-weight:650;transition:transform .15s,filter .15s}button:hover{filter:brightness(1.12);transform:translateY(-1px)}button:disabled{opacity:.42;cursor:not-allowed;transform:none}.primary{background:linear-gradient(135deg,#d8bb79,#f0dca8);color:#13294b;box-shadow:0 6px 20px #0003}.secondary{background:#173d72;color:#eaf5ff;border:1px solid #4975a5}
-.status{text-align:center;color:var(--sky);font-size:14px;min-height:24px;margin:5px 0 16px}.deck{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;max-width:900px;margin:0 auto}.card{position:relative;aspect-ratio:2/3;border-radius:10px;padding:0;background:transparent;border:1px solid rgba(226,197,130,.78);overflow:hidden;box-shadow:0 5px 13px #0005}.card:focus-visible{outline:3px solid var(--sky);outline-offset:3px}.back{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#ffffff08 0 4px,transparent 4px 9px),linear-gradient(145deg,#163f79,#071a3a)}.back:before{content:"";position:absolute;inset:7px;border:1px solid rgba(220,190,119,.75);border-radius:6px}.back:after{content:"✦";font-size:clamp(19px,3vw,32px);color:#e3c77f;text-shadow:0 0 16px #8fcaff}.card.selected{outline:3px solid #8ecbff;outline-offset:2px;transform:translateY(-4px)}.card.selected .back{background:linear-gradient(145deg,#285c96,#102c59)}.card.selected .back:after{content:"✓";font-family:system-ui;font-size:24px}
-.result{display:none;margin-top:25px}.result.show{display:block}.result h2{text-align:center;font-family:Georgia,serif;font-weight:500;color:#f1e3c3;margin:0 0 7px}.result-note{text-align:center;color:var(--muted);font-size:13px;margin:0 0 18px}.opened{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:14px;max-width:850px;margin:0 auto}.face{border:1px solid rgba(217,183,110,.8);border-radius:13px;padding:10px;background:linear-gradient(160deg,#153b70,#081a39);text-align:center;min-width:0}.face-art{aspect-ratio:2/2.7;border-radius:8px;border:1px solid #d9b76e;background:radial-gradient(circle at 50% 42%,#2c6195,#0b2045 70%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;margin-bottom:9px;position:relative;overflow:hidden}.face-art:before{content:"";position:absolute;inset:7px;border:1px solid #d9b76e88;border-radius:5px}.symbol{font-size:43px;color:#f1d99e;line-height:1}.roman{font-family:Georgia,serif;color:#a9d8ff;font-size:12px;letter-spacing:2px}.face-name{font-size:13px;line-height:1.45;color:#f2f6ff;overflow-wrap:anywhere}.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}.foot{text-align:center;color:#819bb9;font-size:12px;margin-top:18px}
-@media(max-width:760px){.deck{grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}.panel{padding:16px}}@media(max-width:480px){.wrap{padding:20px 12px 32px}.deck{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.panel{border-radius:17px;padding:13px}.controls{gap:9px}.controls button{padding:11px 13px}.status{font-size:13px}}@media(max-width:350px){.deck{grid-template-columns:repeat(4,minmax(0,1fr))}}
+*{box-sizing:border-box}body{margin:0;padding:20px 12px;min-height:100vh;background:#dceeff;color:#233b63;font-family:system-ui,-apple-system,sans-serif;display:flex;justify-content:center}
+main{width:min(100%,520px);display:flex;flex-direction:column;gap:15px}
+.hero{border-radius:25px;padding:22px 16px;text-align:center;background:#b8dcff;border:3px solid #fff;box-shadow:0 5px 0 #9ac4ed}
+.kicker{font-size:11px;letter-spacing:3px;color:#456d9c;font-weight:800}
+h1{font: bold 27px system-ui;margin:8px 0;color:#244a7a}
+.subtitle{font-size:12px;color:#456d9c}
+.panel{background:#f8fcff;border:2px solid #fff;border-radius:22px;padding:15px;box-shadow:0 4px 0 #bfd9f3}
+label{font-size:13px;font-weight:750;display:block;margin-bottom:8px}
+select{width:100%;padding:12px;border:2px solid #b8d8f6;border-radius:14px;background:#fff;color:#29496e;font-size:14px}
+button{border:0;border-radius:15px;padding:13px;font-size:14px;font-weight:750;cursor:pointer}
+.primary{background:#6ca9e8;color:white;box-shadow:0 4px 0 #477fb9}
+.secondary{background:#fff;color:#4776a7;border:2px solid #b8d8f6}
+button:disabled{opacity:.4;cursor:not-allowed}
+.instruction{text-align:center;font-size:13px;font-weight:700;color:#52749a}
+.status{display:flex;justify-content:space-between;font-size:11px;color:#6484a8;padding:0 3px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;max-height:410px;overflow:auto;padding:5px}
+.cardback{aspect-ratio:2/3;border:2px solid #fff;border-radius:10px;background:#8dbde9;box-shadow:0 3px 0 #6397ca;display:flex;align-items:center;justify-content:center;color:#fff;font-size:23px;width:100%;padding:0}
+.cardback span{width:80%;height:90%;border:1px dashed #eaf6ff;border-radius:7px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#ffffff16 0 2px,transparent 2px 8px)}
+.cardback:disabled{opacity:.35;box-shadow:none}
+.result{display:none;flex-direction:column;gap:12px}
+.result-title{text-align:center;font-weight:850;color:#4776a7}
+.picked{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.face{border-radius:13px;background:#fff;border:2px solid #b8d8f6;padding:9px;text-align:center;min-width:0;box-shadow:0 3px 0 #c5def5}
+.face .symbol{height:78px;border-radius:9px;background:#dceeff;display:flex;align-items:center;justify-content:center;font-size:37px;color:#5688bd;margin-bottom:8px}
+.face .name{font-size:12px;font-weight:800;overflow-wrap:anywhere;color:#315780}
+.face .num{font-size:10px;color:#83a6c9;margin-bottom:6px}
+.note{text-align:center;font-size:10px;color:#7896b6}
 </style></head>
-<body><main class="wrap">
-<header><div class="moon">☾ ✦ ☽</div><h1>Moonlight Tarot</h1><p class="sub">เลือกไพ่ที่หัวใจเรียกหา แล้วส่งผลการเปิดไพ่ให้แม่หมอ</p></header>
+<body><main>
+<header class="hero"><div class="kicker"> ☾⋆⁺₊ SLEEPY LUNAR ⁺₊°｡</div><h1> CHOOSE YOUR CARDS </h1><div class="subtitle">สับไพ่ · เลือกไพ่ · ส่งเข้าแชต · รับคำทำนาย</div></header>
 <section class="panel">
-<div class="controls"><label for="count">เลือกจำนวนไพ่</label><select id="count" aria-label="จำนวนไพ่ที่ต้องการเลือก"><option value="1">1 ใบ</option><option value="3" selected>3 ใบ</option><option value="5">5 ใบ</option><option value="10">10 ใบ</option></select><button class="primary" id="shuffle">✦ สับไพ่</button></div>
-<div class="status" id="status" aria-live="polite">เลือกจำนวนไพ่ แล้วกด “สับไพ่” เพื่อเริ่มต้น</div><div class="deck" id="deck" aria-label="สำรับไพ่คว่ำหน้า"></div>
-<section class="result" id="result"><h2>ไพ่ที่คุณเลือก</h2><p class="result-note">บันทึกภาพนี้ แล้วส่งให้แม่หมอเพื่อรับคำทำนาย</p><div class="opened" id="opened"></div><div class="actions"><button class="primary" id="save">↓ บันทึกภาพผลการเปิดไพ่</button><button class="secondary" id="again">เริ่มใหม่</button></div></section>
-</section><p class="foot">78 ใบ • สุ่มไม่ซ้ำ • ไพ่ตั้งตรงเท่านั้น • ไม่มีคำทำนายบนเว็บไซต์</p></main>
+<label for="count">เลือกจำนวนไพ่ที่ต้องการเปิด</label>
+<select id="count"><option value="1">1 ใบ</option><option value="3" selected>3 ใบ</option><option value="5">5 ใบ</option><option value="10">10 ใบ</option></select>
+<button id="shuffle" class="primary" style="width:100%;margin-top:12px">✦ สับไพ่ 78 ใบ ✦</button>
+</section>
+<div id="instruction" class="instruction">ตั้งจิตอธิษฐาน แล้วกดสับไพ่ได้เลย</div>
+<div class="status"><span id="progress">ยังไม่ได้เลือก</span><span id="remaining">ไพ่ 78 ใบ</span></div>
+<div id="grid" class="grid"></div>
+<section id="result" class="panel result">
+<div class="result-title">YOUR SELECTED CARDS</div>
+<div id="picked" class="picked"></div>
+<div class="subtitle" style="text-align:center">บันทึกภาพนี้ แล้วส่งเข้าแชตได้เลย</div>
+<button id="save" class="primary">บันทึกภาพไพ่</button>
+<button id="reset" class="secondary">เริ่มเลือกไพ่ใหม่</button>
+</section>
+<div class="note">KAWAII FLAT DESIGN · 78 CARDS · UPRIGHT ONLY</div>
+</main>
 <script>
-const majors=[["The Fool","0","✧"],["The Magician","I","✦"],["The High Priestess","II","☾"],["The Empress","III","❀"],["The Emperor","IV","♜"],["The Hierophant","V","♧"],["The Lovers","VI","♡"],["The Chariot","VII","✧"],["Strength","VIII","♌"],["The Hermit","IX","☼"],["Wheel of Fortune","X","◎"],["Justice","XI","⚖"],["The Hanged Man","XII","◇"],["Death","XIII","✣"],["Temperance","XIV","⚗"],["The Devil","XV","♆"],["The Tower","XVI","ϟ"],["The Star","XVII","☆"],["The Moon","XVIII","☽"],["The Sun","XIX","☀"],["Judgement","XX","♬"],["The World","XXI","◎"]];
-const ranks=["Ace","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Page","Knight","Queen","King"],suits=[["Wands","♨"],["Cups","♡"],["Swords","⚔"],["Pentacles","✧"]];
-const cards=[...majors.map(([name,roman,symbol])=>({name,roman,symbol})),...suits.flatMap(([suit,symbol])=>ranks.map(rank=>({name:`${rank} of ${suit}`,roman:"",symbol})))];
-const deckEl=document.getElementById("deck"),statusEl=document.getElementById("status"),resultEl=document.getElementById("result"),openedEl=document.getElementById("opened"),countEl=document.getElementById("count");
-let shuffled=[],selected=[],target=3,started=false;
-function shuffleArray(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
-function renderDeck(){deckEl.innerHTML="";shuffled.forEach((card,i)=>{const b=document.createElement("button");b.className="card";b.type="button";b.setAttribute("aria-label",`เลือกไพ่ใบที่ ${i+1}`);const back=document.createElement("span");back.className="back";b.append(back);if(selected.includes(i)){b.classList.add("selected");b.disabled=true}b.addEventListener("click",()=>choose(i));deckEl.append(b)})}
-function start(){target=Number(countEl.value);shuffled=shuffleArray(cards);selected=[];started=true;resultEl.classList.remove("show");openedEl.innerHTML="";renderDeck();statusEl.textContent=`เลือกไพ่ ${target} ใบจากสำรับด้านล่าง (${cards.length} ใบ)`}
-function choose(i){if(!started||selected.length>=target||selected.includes(i))return;selected.push(i);renderDeck();if(selected.length<target)statusEl.textContent=`เลือกแล้ว ${selected.length}/${target} ใบ — เลือกต่อได้เลย`;else{statusEl.textContent="เปิดไพ่เรียบร้อยแล้ว ✦";showResults()}}
-function showResults(){openedEl.innerHTML="";selected.forEach((idx,n)=>{const c=shuffled[idx],box=document.createElement("article");box.className="face";const art=document.createElement("div");art.className="face-art";const sym=document.createElement("div");sym.className="symbol";sym.textContent=c.symbol;const roman=document.createElement("div");roman.className="roman";roman.textContent=c.roman||`CARD ${String(n+1).padStart(2,"0")}`;art.append(sym,roman);const name=document.createElement("div");name.className="face-name";name.textContent=c.name;box.append(art,name);openedEl.append(box)});resultEl.classList.add("show");resultEl.scrollIntoView({behavior:"smooth",block:"nearest"})}
-function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
-function wrapText(ctx,text,x,y,maxWidth,lineHeight){let line="",lines=[];for(const word of text.split(" ")){const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);lines.slice(0,2).forEach((l,i)=>ctx.fillText(l,x,y+i*lineHeight))}
-function saveImage(){const chosen=selected.map(i=>shuffled[i]),w=1200,pad=55,gap=22,cardW=Math.min(190,(w-pad*2-gap*(chosen.length-1))/chosen.length),cardH=cardW*1.5,h=310+cardH+pad,canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;const ctx=canvas.getContext("2d"),grad=ctx.createLinearGradient(0,0,w,h);grad.addColorStop(0,"#071630");grad.addColorStop(.55,"#123767");grad.addColorStop(1,"#061229");ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);for(let i=0;i<95;i++){ctx.fillStyle=i%4===0?"#d9b76e":"#8ecbff";ctx.globalAlpha=.25+Math.random()*.5;ctx.beginPath();ctx.arc(Math.random()*w,Math.random()*h,Math.random()*2+.5,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;ctx.textAlign="center";ctx.fillStyle="#d9b76e";ctx.font="30px Georgia";ctx.fillText("☾  ✦  ☽",w/2,65);ctx.fillStyle="#f1e3c3";ctx.font="48px Georgia";ctx.fillText("Moonlight Tarot",w/2,125);ctx.fillStyle="#a9bfd8";ctx.font="22px sans-serif";ctx.fillText("YOUR SELECTED CARDS",w/2,170);const total=chosen.length*cardW+(chosen.length-1)*gap,startX=(w-total)/2,y=220;chosen.forEach((c,i)=>{const x=startX+i*(cardW+gap),g=ctx.createLinearGradient(x,y,x+cardW,y+cardH);g.addColorStop(0,"#1b4b80");g.addColorStop(1,"#081a39");ctx.fillStyle=g;ctx.strokeStyle="#d9b76e";ctx.lineWidth=3;roundRect(ctx,x,y,cardW,cardH,13);ctx.fill();ctx.stroke();ctx.strokeStyle="rgba(217,183,110,.55)";ctx.lineWidth=1.5;roundRect(ctx,x+9,y+9,cardW-18,cardH-18,8);ctx.stroke();ctx.fillStyle="#f1d99e";ctx.font=`${Math.min(68,cardW*.42)}px Georgia`;ctx.fillText(c.symbol,x+cardW/2,y+cardH*.48);ctx.fillStyle="#a9d8ff";ctx.font="16px Georgia";ctx.fillText(c.roman||`CARD ${i+1}`,x+cardW/2,y+cardH*.68);ctx.fillStyle="#f4f8ff";ctx.font=`${Math.min(17,cardW*.105)}px sans-serif`;wrapText(ctx,c.name,x+cardW/2,y+cardH*.82,cardW-20,22)});ctx.fillStyle="#a9bfd8";ctx.font="18px sans-serif";ctx.fillText("ส่งภาพนี้ให้แม่หมอเพื่อรับคำทำนาย",w/2,h-35);const link=document.createElement("a");link.download="moonlight-tarot-result.png";link.href=canvas.toDataURL("image/png");link.click()}
-document.getElementById("shuffle").addEventListener("click",start);document.getElementById("again").addEventListener("click",()=>{start();window.scrollTo({top:0,behavior:"smooth"})});document.getElementById("save").addEventListener("click",saveImage);
+(()=>{
+const root=document.querySelector('main');if(root.dataset.ready)return;root.dataset.ready='1';
+const majors=['The Fool','The Magician','The High Priestess','The Empress','The Emperor','The Hierophant','The Lovers','The Chariot','Strength','The Hermit','Wheel of Fortune','Justice','The Hanged Man','Death','Temperance','The Devil','The Tower','The Star','The Moon','The Sun','Judgement','The World'];
+const marks=['☁','✦','☾','🌷','♛','✿','♡','⭐','☀','☽','🎡','⚖','🪷','🦋','🌈','🐐','⚡','🌟','🌙','☀','🕊','🌎'];
+const ranks=['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Page','Knight','Queen','King'];
+const suits=['Wands','Cups','Swords','Pentacles'],symbols=['🌱','♡','⚔','✧'];
+const deck=[...majors.map((name,i)=>({name,type:'MAJOR ARCANA',mark:marks[i]})),...suits.flatMap((s,j)=>ranks.map(r=>({name:r+' of '+s,type:s.toUpperCase(),mark:symbols[j]})))];
+let shuffled=[],chosen=[],limit=3,started=false;
+const $=id=>document.getElementById(id);
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function start(){limit=+$('count').value;shuffled=shuffle(deck);chosen=[];started=true;$('result').style.display='none';$('instruction').textContent='แตะไพ่คว่ำหน้าเพื่อเลือกได้เลย ♡';render()}
+function render(){
+$('grid').innerHTML='';
+shuffled.forEach((card,i)=>{let picked=chosen.some(x=>x.index===i),b=document.createElement('button');b.className='cardback';b.disabled=picked||chosen.length>=limit;b.innerHTML=picked?'✓':'<span>✦</span>';b.setAttribute('aria-label','เลือกไพ่ใบที่ '+(i+1));b.onclick=()=>pick(i);$('grid').appendChild(b)});
+$('progress').textContent='เลือกแล้ว '+chosen.length+' / '+limit+' ใบ';$('remaining').textContent='ไพ่ที่ยังไม่เลือก '+(78-chosen.length)+' ใบ';
+}
+function pick(i){if(!started||chosen.length>=limit||chosen.some(x=>x.index===i))return;chosen.push({...shuffled[i],index:i});render();if(chosen.length===limit)show()}
+function show(){
+$('instruction').textContent='เลือกครบแล้ว';$('result').style.display='flex';$('picked').innerHTML='';
+chosen.forEach((card,i)=>{let el=document.createElement('div');el.className='face';let num=document.createElement('div');num.className='num';num.textContent='CARD '+(i+1);let sym=document.createElement('div');sym.className='symbol';sym.textContent=card.mark;let name=document.createElement('div');name.className='name';name.textContent=card.name;el.append(num,sym,name);$('picked').append(el)});
+}
+function save(){
+if(chosen.length!==limit)return;let cols=Math.min(3,chosen.length),rows=Math.ceil(chosen.length/cols),cw=270,ch=405,gap=20,w=1000,h=190+rows*(ch+gap);
+let c=document.createElement('canvas');c.width=w;c.height=h;let x=c.getContext('2d');x.fillStyle='#dceeff';x.fillRect(0,0,w,h);x.fillStyle='#b8dcff';x.fillRect(25,25,w-50,h-50);x.textAlign='center';x.fillStyle='#315780';x.font='bold 35px sans-serif';x.fillText('MY TAROT PICKS',w/2,90);x.fillStyle='#52749a';x.font='20px sans-serif';x.fillText('LITTLE TAROT CLUB · UPRIGHT',w/2,130);
+chosen.forEach((card,i)=>{let row=Math.floor(i/cols),col=i%cols,left=(w-(cols*cw+(cols-1)*gap))/2+col*(cw+gap),top=165+row*(ch+gap);x.fillStyle='#fff';x.beginPath();x.roundRect(left,top,cw,ch,18);x.fill();x.strokeStyle='#8dbde9';x.lineWidth=5;x.stroke();x.fillStyle='#dceeff';x.beginPath();x.roundRect(left+18,top+45,cw-36,220,14);x.fill();x.textAlign='center';x.fillStyle='#5688bd';x.font='76px sans-serif';x.fillText(card.mark,left+cw/2,top+190);x.fillStyle='#83a6c9';x.font='17px sans-serif';x.fillText('CARD '+(i+1),left+cw/2,top+30);x.fillStyle='#315780';x.font=card.name.length>20?'17px sans-serif':'bold 21px sans-serif';x.fillText(card.name,left+cw/2,top+310,cw-25);x.fillStyle='#7896b6';x.font='14px sans-serif';x.fillText(card.type,left+cw/2,top+350)});
+x.fillStyle='#52749a';x.font='17px sans-serif';x.fillText('ส่งภาพนี้ให้แม่หมอเพื่อรับคำทำนาย ♡',w/2,h-25);let a=document.createElement('a');a.download='kawaii-tarot-picks.png';a.href=c.toDataURL('image/png');a.click();
+}
+$('shuffle').onclick=start;$('reset').onclick=start;$('save').onclick=save;
+})();
 </script></body></html>
+
