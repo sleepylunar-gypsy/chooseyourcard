@@ -51,33 +51,188 @@ button:disabled{opacity:.4;cursor:not-allowed}
 </section>
 <div class="note">ขอบคุณที่เลือกดูดวงกับเรา ขอให้ได้รับพลังงานดีๆ</div>
 </main>
+
 <script>
 (()=>{
-const root=document.querySelector('main');if(root.dataset.ready)return;root.dataset.ready='1';
-const majors=['The Fool','The Magician','The High Priestess','The Mother','The Father','The Master','The Lovers','Companionship','Balance','The Seekers','Destiny','Climax','Reversal','Transformation','Wholeness','Entanglement','Lightning','The Star','The Moon','The Sun','The Call','The World','Soul Mates'];
-const marks=['🤪','🧙','👸','👩‍🍼','👨‍🍼','🧑‍🏫','💏','🤝','⚖️','🕵️','💞','📈','🙃','🥀','🌌','🪢','⚡','⭐','🌙','☀️','👻','🌏','🫂'];
-const deck=[...majors.map((name,i)=>({name,type:'MAJOR ARCANA',mark:marks[i]})),...suits.flatMap((s,j)=>ranks.map(r=>({name:r+' of '+s,type:s.toUpperCase(),mark:symbols[j]})))];
+const root=document.querySelector('main');
+if(root.dataset.ready)return;
+root.dataset.ready='1';
+
+const majors=[
+'The Fool','The Magician','The High Priestess','The Mother','The Father','The Master','The Lovers','Companionship','Balance','The Seekers','Destiny','Climax','Reversal','Transformation','Wholeness','Entanglement','Lightning','The Star','The Moon','The Sun','The Call','The World','Soul Mates'
+];
+
+const marks=[
+'🤪','🧙','👸','👩‍🍼','👨‍🍼','🧑‍🏫','💏','🤝','⚖️','🕵️','💞','📈','🙃','🥀','🌌','🪢','⚡','⭐','🌙','☀️','👻','🌏','🫂'
+];
+
+const deck=majors.map((name,i)=>({
+ name,
+ type:'MAJOR ARCANA',
+ mark:marks[i]
+}));
+
 let shuffled=[],chosen=[],limit=3,started=false;
 const $=id=>document.getElementById(id);
-function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
-function start(){limit=+$('count').value;shuffled=shuffle(deck);chosen=[];started=true;$('result').style.display='none';$('instruction').textContent='แตะไพ่คว่ำหน้าเพื่อเลือกได้เลย ♡';render()}
+
+function shuffle(a){
+ let b=[...a];
+ for(let i=b.length-1;i>0;i--){
+  let j=Math.floor(Math.random()*(i+1));
+  [b[i],b[j]]=[b[j],b[i]];
+ }
+ return b;
+}
+
+function start(){
+ limit=+$('count').value;
+ shuffled=shuffle(deck);
+ chosen=[];
+ started=true;
+ $('result').style.display='none';
+ $('instruction').textContent='แตะไพ่คว่ำหน้าเพื่อเลือกได้เลย ♡';
+ render();
+}
+
 function render(){
-$('grid').innerHTML='';
-shuffled.forEach((card,i)=>{let picked=chosen.some(x=>x.index===i),b=document.createElement('button');b.className='cardback';b.disabled=picked||chosen.length>=limit;b.innerHTML=picked?'✓':'<span>✦</span>';b.setAttribute('aria-label','เลือกไพ่ใบที่ '+(i+1));b.onclick=()=>pick(i);$('grid').appendChild(b)});
-$('progress').textContent='เลือกแล้ว '+chosen.length+' / '+limit+' ใบ';$('remaining').textContent='ไพ่ที่ยังไม่เลือก '+(22-chosen.length)+' ใบ';
+ $('grid').innerHTML='';
+ shuffled.forEach((card,i)=>{
+  let picked=chosen.some(x=>x.index===i);
+  let b=document.createElement('button');
+  b.className='cardback';
+  b.disabled=picked||chosen.length>=limit;
+  b.innerHTML=picked?'✓':'<span>✦</span>';
+  b.setAttribute('aria-label','เลือกไพ่ใบที่ '+(i+1));
+  b.onclick=()=>pick(i);
+  $('grid').appendChild(b);
+ });
+ $('progress').textContent='เลือกแล้ว '+chosen.length+' / '+limit+' ใบ';
+ $('remaining').textContent='ไพ่ที่ยังไม่เลือก '+(22-chosen.length)+' ใบ';
 }
-function pick(i){if(!started||chosen.length>=limit||chosen.some(x=>x.index===i))return;chosen.push({...shuffled[i],index:i});render();if(chosen.length===limit)show()}
+
+function pick(i){
+ if(!started||chosen.length>=limit||chosen.some(x=>x.index===i))return;
+ chosen.push({...shuffled[i],index:i});
+ render();
+ if(chosen.length===limit)show();
+}
+
 function show(){
-$('instruction').textContent='เลือกครบแล้ว';$('result').style.display='flex';$('picked').innerHTML='';
-chosen.forEach((card,i)=>{let el=document.createElement('div');el.className='face';let num=document.createElement('div');num.className='num';num.textContent='CARD '+(i+1);let sym=document.createElement('div');sym.className='symbol';sym.textContent=card.mark;let name=document.createElement('div');name.className='name';name.textContent=card.name;el.append(num,sym,name);$('picked').append(el)});
+ $('instruction').textContent='เลือกครบแล้ว';
+ $('result').style.display='flex';
+ $('picked').innerHTML='';
+ chosen.forEach((card,i)=>{
+  let el=document.createElement('div');
+  el.className='face';
+  let num=document.createElement('div');
+  num.className='num';
+  num.textContent='CARD '+(i+1);
+  let sym=document.createElement('div');
+  sym.className='symbol';
+  sym.textContent=card.mark;
+  let name=document.createElement('div');
+  name.className='name';
+  name.textContent=card.name;
+  el.append(num,sym,name);
+  $('picked').append(el);
+ });
 }
+
 function save(){
-if(chosen.length!==limit)return;let cols=Math.min(3,chosen.length),rows=Math.ceil(chosen.length/cols),cw=270,ch=405,gap=20,w=1000,h=190+rows*(ch+gap);
-let c=document.createElement('canvas');c.width=w;c.height=h;let x=c.getContext('2d');x.fillStyle='#dceeff';x.fillRect(0,0,w,h);x.fillStyle='#b8dcff';x.fillRect(25,25,w-50,h-50);x.textAlign='center';x.fillStyle='#315780';x.font='bold 35px sans-serif';x.fillText('MY TAROT PICKS',w/2,90);x.fillStyle='#52749a';x.font='20px sans-serif';x.fillText('SLEEPY LUNAR',w/2,130);
-chosen.forEach((card,i)=>{let row=Math.floor(i/cols),col=i%cols,left=(w-(cols*cw+(cols-1)*gap))/2+col*(cw+gap),top=165+row*(ch+gap);x.fillStyle='#fff';x.beginPath();x.roundRect(left,top,cw,ch,18);x.fill();x.strokeStyle='#8dbde9';x.lineWidth=5;x.stroke();x.fillStyle='#dceeff';x.beginPath();x.roundRect(left+18,top+45,cw-36,220,14);x.fill();x.textAlign='center';x.fillStyle='#5688bd';x.font='76px sans-serif';x.fillText(card.mark,left+cw/2,top+190);x.fillStyle='#83a6c9';x.font='17px sans-serif';x.fillText('CARD '+(i+1),left+cw/2,top+30);x.fillStyle='#315780';x.font=card.name.length>20?'17px sans-serif':'bold 21px sans-serif';x.fillText(card.name,left+cw/2,top+310,cw-25);x.fillStyle='#7896b6';x.font='14px sans-serif';x.fillText(card.type,left+cw/2,top+350)});
-x.fillStyle='#52749a';x.font='17px sans-serif';x.fillText('ส่งภาพนี้ในแชตเพื่อรับคำทำนาย',w/2,h-25);let a=document.createElement('a');a.download='tarot-picks.png';a.href=c.toDataURL('image/png');a.click();
+ if(chosen.length!==limit)return;
+
+ let cols=Math.min(3,chosen.length);
+ let rows=Math.ceil(chosen.length/cols);
+ let cw=270,ch=405,gap=20;
+ let w=1000,h=190+rows*(ch+gap);
+
+ let c=document.createElement('canvas');
+ c.width=w;c.height=h;
+ let x=c.getContext('2d');
+
+ x.fillStyle='#dceeff';
+ x.fillRect(0,0,w,h);
+ x.fillStyle='#b8dcff';
+ x.fillRect(25,25,w-50,h-50);
+
+ x.textAlign='center';
+ x.fillStyle='#315780';
+ x.font='bold 35px sans-serif';
+ x.fillText('MY TAROT PICKS',w/2,90);
+ x.fillStyle='#52749a';
+ x.font='20px sans-serif';
+ x.fillText('SLEEPY LUNAR',w/2,130);
+
+ chosen.forEach((card,i)=>{
+  let row=Math.floor(i/cols),col=i%cols;
+  let left=(w-(cols*cw+(cols-1)*gap))/2+col*(cw+gap);
+  let top=165+row*(ch+gap);
+
+  x.fillStyle='#fff';
+  x.beginPath();
+  x.roundRect(left,top,cw,ch,18);
+  x.fill();
+
+  x.strokeStyle='#8dbde9';
+  x.lineWidth=5;
+  x.stroke();
+
+  x.fillStyle='#dceeff';
+  x.beginPath();
+  x.roundRect(left+18,top+45,cw-36,220,14);
+  x.fill();
+
+  x.fillStyle='#5688bd';
+  x.font='76px sans-serif';
+  x.fillText(card.mark,left+cw/2,top+190);
+
+  x.fillStyle='#83a6c9';
+  x.font='17px sans-serif';
+  x.fillText('CARD '+(i+1),left+cw/2,top+30);
+
+  x.fillStyle='#315780';
+  x.font=card.name.length>20?'17px sans-serif':'bold 21px sans-serif';
+  x.fillText(card.name,left+cw/2,top+310,cw-25);
+
+  x.fillStyle='#7896b6';
+  x.font='14px sans-serif';
+  x.fillText(card.type,left+cw/2,top+350);
+ });
+
+ x.fillStyle='#52749a';
+ x.font='17px sans-serif';
+ x.fillText('ส่งภาพนี้ในแชตเพื่อรับคำทำนาย',w/2,h-25);
+
+ c.toBlob(async blob=>{
+  if(!blob)return;
+  let file=new File([blob],'tarot-picks.png',{type:'image/png'});
+
+  try{
+   if(navigator.canShare&&navigator.canShare({files:[file]})){
+    await navigator.share({files:[file],title:'My Tarot Picks'});
+   }else{
+    let url=URL.createObjectURL(blob);
+    let a=document.createElement('a');
+    a.href=url;
+    a.download='tarot-picks.png';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),3000);
+   }
+  }catch(err){
+   if(err.name!=='AbortError'){
+    let url=URL.createObjectURL(blob);
+    window.open(url,'_blank');
+   }
+  }
+ },'image/png');
 }
-$('shuffle').onclick=start;$('reset').onclick=start;$('save').onclick=save;
+
+$('shuffle').onclick=start;
+$('reset').onclick=start;
+$('save').onclick=save;
+
+$('remaining').textContent='ไพ่ 22 ใบ';
 })();
-</script></body></html>
+</script>
+
 
