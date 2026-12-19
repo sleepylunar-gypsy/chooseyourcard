@@ -37,10 +37,10 @@ button:disabled{opacity:.4;cursor:not-allowed}
 <section class="panel">
 <label for="count">เลือกจำนวนไพ่ที่ต้องการเปิด</label>
 <select id="count"><option value="1">1 ใบ</option><option value="3" selected>3 ใบ</option><option value="5">5 ใบ</option><option value="10">10 ใบ</option></select>
-<button id="shuffle" class="primary" style="width:100%;margin-top:12px">✦ สับไพ่ 78 ใบ ✦</button>
+<button id="shuffle" class="primary" style="width:100%;margin-top:12px">✦ สับไพ่ ✦</button>
 </section>
-<div id="instruction" class="instruction">ตั้งจิตอธิษฐาน แล้วกดสับไพ่ได้เลย</div>
-<div class="status"><span id="progress">ยังไม่ได้เลือก</span><span id="remaining">ไพ่ 78 ใบ</span></div>
+<div id="instruction" class="instruction">ตั้งจิตอธิษฐาน แล้วกดสับไพ่</div>
+<div class="status"><span id="progress">ยังไม่ได้เลือก</span><span id="remaining">ไพ่ 22 ใบ</span></div>
 <div id="grid" class="grid"></div>
 <section id="result" class="panel result">
 <div class="result-title">YOUR SELECTED CARDS</div>
@@ -54,7 +54,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 <script>
 (()=>{
 const root=document.querySelector('main');if(root.dataset.ready)return;root.dataset.ready='1';
-const majors=[['The Fool','🤪'],['The Magician','🧙'],['The High Priestess','👸'],['The Mother','👩‍🍼'],['The Father','👨‍🍼'],['The Master','🧑‍🏫'],['The Lovers','💏'],['Companionship','🤝'],['Balance','⚖️'],['The Seekers''🕵️'],['Destiny','💞'],['Climax','📈'],['Reversal','🙃'],['Transformation','🥀'],['Wholeness','🌌'],['Entanglement','🪢'],['Lightning','⚡'],['The Star','⭐'],['The Moon','🌙'],['The Sun','☀️'],['The Call','👻'],['The World','🌏'],['Soul Mates','🫂']];
+const majors=[["The Fool","🤪"],["The Magician","🧙"],["The High Priestess","👸"],["The Mother","👩‍🍼"],["The Father","👨‍🍼"],["The Master","🧑‍🏫"],["The Lovers","💏"],["Companionship","🤝"],["Balance","⚖️"],["The Seekers","🕵️"],["Destiny","💞"],["Climax","📈"],["Reversal","🙃"],["Transformation","🥀"],["Wholeness","🌌"],["Entanglement","🪢"],["Lightning","⚡"],["The Star","⭐"],["The Moon","🌙"],["The Sun","☀️"],["The Call","👻"],["The World","🌏"],["Soul Mates","🫂"]];
 const deck=[...majors.map((name,i)=>({name,type:'MAJOR ARCANA',mark:marks[i]})),...suits.flatMap((s,j)=>ranks.map(r=>({name:r+' of '+s,type:s.toUpperCase(),mark:symbols[j]})))];
 let shuffled=[],chosen=[],limit=3,started=false;
 const $=id=>document.getElementById(id);
