@@ -54,8 +54,8 @@ button:disabled{opacity:.4;cursor:not-allowed}
 <script>
 (()=>{
 const root=document.querySelector('main');if(root.dataset.ready)return;root.dataset.ready='1';
-const majors=['The Fool','The Magician','The High Priestess','The Empress','The Emperor','The Hierophant','The Lovers','The Chariot','Strength','The Hermit','Wheel of Fortune','Justice','The Hanged Man','Death','Temperance','The Devil','The Tower','The Star','The Moon','The Sun','Judgement','The World'];
-const marks=['☁','✦','☾','🌷','♛','✿','♡','⭐','☀','☽','🎡','⚖','🪷','🦋','🌈','🐐','⚡','🌟','🌙','☀','🕊','🌎'];
+const majors=['The Fool','The Magician','The High Priestess','The Mother','The Father','The Master','The Lovers','Companionship','Balance','The Seekers','Destiny','Climax','Reversal','Transformation','Wholeness','Entanglement','Lightning','The Star','The Moon','The Sun','The Call','The World','Soul Mates'];
+const marks=['🤪','🧙','👸','👩‍🍼','👨‍🍼','🧑‍🏫','💏','🤝','⚖️','💞','🕵️','🙃','🥀','🌌','🪢','⭐','🌙','☀️','👻','🌏','🫂'];
 const ranks=['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Princess','Prince','Queen','King'];
 const suits=['Rods','Blossoms','Lightnings','Nuggets'],symbols=['🪄','🌸','⚡','🪙'];
 const deck=[...majors.map((name,i)=>({name,type:'MAJOR ARCANA',mark:marks[i]})),...suits.flatMap((s,j)=>ranks.map(r=>({name:r+' of '+s,type:s.toUpperCase(),mark:symbols[j]})))];
