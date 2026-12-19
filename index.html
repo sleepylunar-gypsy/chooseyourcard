@@ -54,10 +54,9 @@ button:disabled{opacity:.4;cursor:not-allowed}
 <script>
 (()=>{
 const root=document.querySelector('main');if(root.dataset.ready)return;root.dataset.ready='1';
-const majors=['The Fool','The Magician','The High Priestess','The Empress','The Emperor','The Hierophant','The Lovers','The Chariot','Strength','The Hermit','Wheel of Fortune','Justice','The Hanged Man','Death','Temperance','The Devil','The Tower','The Star','The Moon','The Sun','Judgement','The World'];
-const marks=['☁','✦','☾','🌷','♛','✿','♡','⭐','☀','☽','🎡','⚖','🪷','🦋','🌈','🐐','⚡','🌟','🌙','☀','🕊','🌎'];
-const ranks=['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Page','Knight','Queen','King'];
-const suits=['Wands','Cups','Swords','Pentacles'],symbols=['🌱','♡','⚔','✧'];
+const majors=['The Fool','The Magician','The High Priestess','The Empress','The Emperor','The Hierophant','The Lovers','The Chariot','Strength','The Hermit','Wheel of Fortune','Justice','The Hanged Man','Death','Temperance','The Devil','The Tower','The Star','The Moon','The Sun','Judgement','The World'],symbols=['🤪','🧙','👸','👩‍🍼','👨‍🍼','🧑‍🏫','💏','🤝','⚖️','💞','🕵️','🙃','🥀','🌌','🪢','⭐','🌙','☀️','👻','🌏','🫂'];
+const ranks=['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Princess','Prince','Queen','King'];
+const suits=['Rods','Blossoms','Lightnings','Nuggets'],symbols=['🪄','🌸','⚡','🪙'];
 const deck=[...majors.map((name,i)=>({name,type:'MAJOR ARCANA',mark:marks[i]})),...suits.flatMap((s,j)=>ranks.map(r=>({name:r+' of '+s,type:s.toUpperCase(),mark:symbols[j]})))];
 let shuffled=[],chosen=[],limit=3,started=false;
 const $=id=>document.getElementById(id);
@@ -75,9 +74,9 @@ chosen.forEach((card,i)=>{let el=document.createElement('div');el.className='fac
 }
 function save(){
 if(chosen.length!==limit)return;let cols=Math.min(3,chosen.length),rows=Math.ceil(chosen.length/cols),cw=270,ch=405,gap=20,w=1000,h=190+rows*(ch+gap);
-let c=document.createElement('canvas');c.width=w;c.height=h;let x=c.getContext('2d');x.fillStyle='#dceeff';x.fillRect(0,0,w,h);x.fillStyle='#b8dcff';x.fillRect(25,25,w-50,h-50);x.textAlign='center';x.fillStyle='#315780';x.font='bold 35px sans-serif';x.fillText('MY TAROT PICKS',w/2,90);x.fillStyle='#52749a';x.font='20px sans-serif';x.fillText('LITTLE TAROT CLUB · UPRIGHT',w/2,130);
+let c=document.createElement('canvas');c.width=w;c.height=h;let x=c.getContext('2d');x.fillStyle='#dceeff';x.fillRect(0,0,w,h);x.fillStyle='#b8dcff';x.fillRect(25,25,w-50,h-50);x.textAlign='center';x.fillStyle='#315780';x.font='bold 35px sans-serif';x.fillText('MY TAROT PICKS',w/2,90);x.fillStyle='#52749a';x.font='20px sans-serif';x.fillText('SLEEPY LUNAR',w/2,130);
 chosen.forEach((card,i)=>{let row=Math.floor(i/cols),col=i%cols,left=(w-(cols*cw+(cols-1)*gap))/2+col*(cw+gap),top=165+row*(ch+gap);x.fillStyle='#fff';x.beginPath();x.roundRect(left,top,cw,ch,18);x.fill();x.strokeStyle='#8dbde9';x.lineWidth=5;x.stroke();x.fillStyle='#dceeff';x.beginPath();x.roundRect(left+18,top+45,cw-36,220,14);x.fill();x.textAlign='center';x.fillStyle='#5688bd';x.font='76px sans-serif';x.fillText(card.mark,left+cw/2,top+190);x.fillStyle='#83a6c9';x.font='17px sans-serif';x.fillText('CARD '+(i+1),left+cw/2,top+30);x.fillStyle='#315780';x.font=card.name.length>20?'17px sans-serif':'bold 21px sans-serif';x.fillText(card.name,left+cw/2,top+310,cw-25);x.fillStyle='#7896b6';x.font='14px sans-serif';x.fillText(card.type,left+cw/2,top+350)});
-x.fillStyle='#52749a';x.font='17px sans-serif';x.fillText('ส่งภาพนี้ให้แม่หมอเพื่อรับคำทำนาย ♡',w/2,h-25);let a=document.createElement('a');a.download='kawaii-tarot-picks.png';a.href=c.toDataURL('image/png');a.click();
+x.fillStyle='#52749a';x.font='17px sans-serif';x.fillText('ส่งภาพนี้ในแชตเพื่อรับคำทำนาย',w/2,h-25);let a=document.createElement('a');a.download='tarot-picks.png';a.href=c.toDataURL('image/png');a.click();
 }
 $('shuffle').onclick=start;$('reset').onclick=start;$('save').onclick=save;
 })();
