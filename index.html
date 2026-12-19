@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kawaii Tarot – Shuffle & Choose</title>
+<title>Choose Your Cards</title>
 <style>
 *{box-sizing:border-box}body{margin:0;padding:20px 12px;min-height:100vh;background:#dceeff;color:#233b63;font-family:system-ui,-apple-system,sans-serif;display:flex;justify-content:center}
 main{width:min(100%,520px);display:flex;flex-direction:column;gap:15px}
@@ -49,12 +49,13 @@ button:disabled{opacity:.4;cursor:not-allowed}
 <button id="save" class="primary">บันทึกภาพไพ่</button>
 <button id="reset" class="secondary">เริ่มเลือกไพ่ใหม่</button>
 </section>
-<div class="note">KAWAII FLAT DESIGN · 78 CARDS · UPRIGHT ONLY</div>
+<div class="note">ขอบคุณที่เลือกดูดวงกับเรา ขอให้ได้รับพลังงานดีๆ</div>
 </main>
 <script>
 (()=>{
 const root=document.querySelector('main');if(root.dataset.ready)return;root.dataset.ready='1';
-const majors=['The Fool','The Magician','The High Priestess','The Empress','The Emperor','The Hierophant','The Lovers','The Chariot','Strength','The Hermit','Wheel of Fortune','Justice','The Hanged Man','Death','Temperance','The Devil','The Tower','The Star','The Moon','The Sun','Judgement','The World'],symbols=['🤪','🧙','👸','👩‍🍼','👨‍🍼','🧑‍🏫','💏','🤝','⚖️','💞','🕵️','🙃','🥀','🌌','🪢','⭐','🌙','☀️','👻','🌏','🫂'];
+const majors=['The Fool','The Magician','The High Priestess','The Empress','The Emperor','The Hierophant','The Lovers','The Chariot','Strength','The Hermit','Wheel of Fortune','Justice','The Hanged Man','Death','Temperance','The Devil','The Tower','The Star','The Moon','The Sun','Judgement','The World'];
+const marks=['☁','✦','☾','🌷','♛','✿','♡','⭐','☀','☽','🎡','⚖','🪷','🦋','🌈','🐐','⚡','🌟','🌙','☀','🕊','🌎'];
 const ranks=['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Princess','Prince','Queen','King'];
 const suits=['Rods','Blossoms','Lightnings','Nuggets'],symbols=['🪄','🌸','⚡','🪙'];
 const deck=[...majors.map((name,i)=>({name,type:'MAJOR ARCANA',mark:marks[i]})),...suits.flatMap((s,j)=>ranks.map(r=>({name:r+' of '+s,type:s.toUpperCase(),mark:symbols[j]})))];
