@@ -54,10 +54,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 <script>
 (()=>{
 const root=document.querySelector('main');if(root.dataset.ready)return;root.dataset.ready='1';
-const majors=['The Fool','The Magician','The High Priestess','The Mother','The Father','The Master','The Lovers','Companionship','Balance','The Seekers','Destiny','Climax','Reversal','Transformation','Wholeness','Entanglement','Lightning','The Star','The Moon','The Sun','The Call','The World','Soul Mates'];
-const marks=['🤪','🧙','👸','👩‍🍼','👨‍🍼','🧑‍🏫','💏','🤝','⚖️','💞','🕵️','🙃','🥀','🌌','🪢','⭐','🌙','☀️','👻','🌏','🫂'];
-const ranks=['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Princess','Prince','Queen','King'];
-const suits=['Rods','Blossoms','Lightnings','Nuggets'],symbols=['🪄','🌸','⚡','🪙'];
+const majors=[['The Fool','🤪'],['The Magician','🧙'],['The High Priestess','👸'],['The Mother','👩‍🍼'],['The Father','👨‍🍼'],['The Master','🧑‍🏫'],['The Lovers','💏'],['Companionship','🤝'],['Balance','⚖️'],['The Seekers''🕵️'],['Destiny','💞'],['Climax','📈'],['Reversal','🙃'],['Transformation','🥀'],['Wholeness','🌌'],['Entanglement','🪢'],['Lightning','⚡'],['The Star','⭐'],['The Moon','🌙'],['The Sun','☀️'],['The Call','👻'],['The World','🌏'],['Soul Mates','🫂']];
 const deck=[...majors.map((name,i)=>({name,type:'MAJOR ARCANA',mark:marks[i]})),...suits.flatMap((s,j)=>ranks.map(r=>({name:r+' of '+s,type:s.toUpperCase(),mark:symbols[j]})))];
 let shuffled=[],chosen=[],limit=3,started=false;
 const $=id=>document.getElementById(id);
@@ -66,7 +63,7 @@ function start(){limit=+$('count').value;shuffled=shuffle(deck);chosen=[];starte
 function render(){
 $('grid').innerHTML='';
 shuffled.forEach((card,i)=>{let picked=chosen.some(x=>x.index===i),b=document.createElement('button');b.className='cardback';b.disabled=picked||chosen.length>=limit;b.innerHTML=picked?'✓':'<span>✦</span>';b.setAttribute('aria-label','เลือกไพ่ใบที่ '+(i+1));b.onclick=()=>pick(i);$('grid').appendChild(b)});
-$('progress').textContent='เลือกแล้ว '+chosen.length+' / '+limit+' ใบ';$('remaining').textContent='ไพ่ที่ยังไม่เลือก '+(78-chosen.length)+' ใบ';
+$('progress').textContent='เลือกแล้ว '+chosen.length+' / '+limit+' ใบ';$('remaining').textContent='ไพ่ที่ยังไม่เลือก '+(22-chosen.length)+' ใบ';
 }
 function pick(i){if(!started||chosen.length>=limit||chosen.some(x=>x.index===i))return;chosen.push({...shuffled[i],index:i});render();if(chosen.length===limit)show()}
 function show(){
